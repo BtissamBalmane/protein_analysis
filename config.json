@@ -1,0 +1,78 @@
+{
+  "folders": {
+    "pdb_folder": "pdb_files",
+    "graph_folder": "graph_pt_files",
+    "graph_labeled_folder": "graph_labeleds"
+  },
+  "parameters": {
+    "distance_threshold": 8.0,
+    "cryo_low": 90,
+    "cryo_high": 110
+  },
+  "model": {
+    "num_aa": 21,
+    "hidden_dim": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "epochs": 50,
+    "batch_size": 4,
+    "model_save_path": "active_site_gnn.pth",
+    "pocket_eps": 8.0,
+    "min_samples": 1
+},
+  "data": {
+    "required_fields": [
+      "PDB_ID",
+      "Temperature_K",
+      "Sequence",
+      "UniProt_ID",
+      "EC_Number",
+      "EC_Level_1",
+      "EC_Level_2",
+      "EC_Level_3",
+      "EC_Level_4",
+      "Active_Sites"
+    ],
+        "output_csv": "data/pdb_full_data.csv"
+  },
+  "threading": {
+    "max_workers": 1
+  },
+  "references": {
+    "GraphEC": {
+      "active_site": {
+        "AUC": 0.9635,
+        "F1": 0.4698,
+        "MCC": 0.2939,
+        "Precision": 0.1487,
+        "Recall": 0.6223
+      },
+      "ec_number": {
+        "AUC": 0.8404,
+        "F1": 0.6131,
+        "Precision": 0.6132,
+        "Recall": 0.6908
+      }
+    },
+    "CLAPE-SMB": {
+      "binding_site": {
+        "AUC": 0.917,
+        "F1": 0.55,
+        "MCC": 0.529,
+        "Precision": 0.6,
+        "Recall": 0.65,
+        "AUPR": 0.564
+      }
+    },
+    "LABind": {
+      "binding_site": {
+        "AUC": 0.9,
+        "F1": 0.725,
+        "MCC": 0.731,
+        "Precision": 0.65,
+        "Recall": 0.7,
+        "AUPR": 0.902
+      }
+    }
+  }
+}
