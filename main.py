@@ -5,7 +5,7 @@ Experimental PDB only version
 
 import warnings
 
-import process_single_pdb
+from process_single_pdb import process_single_pdb
 from get_resume_info import get_resume_info
 from save_results_to_csv import save_results_to_csv
 from train_gnn_pipeline import train_gnn_pipeline

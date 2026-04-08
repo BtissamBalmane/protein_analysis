@@ -11,11 +11,12 @@ try:
     add_safe_globals([Data])
 except ImportError:
     pass
-
+from graph.builder import graph_builder
+from graph.labeler import graph_labeler
 from config.settings import get_config
 from data.processor import data_processor
 from utils.logger import logger
-
+import random
 
 def process_single_pdb(pdb_id, results, result_lock, stop_flag, total, use_cache=True):
     """Process a single PDB entry with FULL DEBUG + SAFE FALLBACKS"""
@@ -33,6 +34,24 @@ def process_single_pdb(pdb_id, results, result_lock, stop_flag, total, use_cache
             return
         else:
             logger.success(f"✅ DATA OK: {pdb_id}")
+
+        # 🔥 DATA BALANCING (VERY IMPORTANT)
+        active_sites = data.get("Active_Sites")
+
+        has_active = (
+                active_sites is not None and
+                isinstance(active_sites, str) and
+                active_sites.strip() != "" and
+                active_sites.lower() != "none"
+        )
+
+        if not has_active:
+            if random.random() > 0.2:  # keep only 20% negatives
+                logger.info(f"⏭️ Skipping non-active protein: {pdb_id}")
+                return
+        logger.info(
+            f"{'🟢 Active site FOUND' if has_active else '🔴 No active site'}: {pdb_id}"
+        )
 
         # ------------------ STEP 2: GRAPH ------------------
         graph = graph_builder.build_graph_from_pdb(pdb_id)
